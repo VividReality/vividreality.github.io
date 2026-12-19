@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dayshaun · Python, Luau and automation</title>
+  <meta name="description" content="Dayshaun (VividReality): small, tested tools in Python and Luau, procedural Blender assets, and AI-assisted development. Working toward data science.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Dayshaun · Python, Luau and automation">
+  <meta property="og:description" content="Small, tested tools in Python and Luau, procedural Blender assets, and AI-assisted development.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="mark" href="#top" aria-label="Dayshaun, back to top"><strong>Dayshaun</strong><span>VIVIDREALITY</span></a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow">Python · Luau · Automation</p>
+        <h1>I build small tools that come with their tests.</h1>
+        <p class="lede">I'm Dayshaun. I make developer utilities, procedural 3D assets and Roblox games, and I'm working toward data science. Most of my recent code was written with AI coding agents under my direction. I set the scope, write the specifications, review what comes back, and test it until I trust it. I'm also building my own programming fundamentals so I depend less on the agents.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">See the work</a>
+          <a class="btn" href="https://github.com/VividReality">GitHub profile <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="facts" aria-label="Quick facts">
+          <li>Python &amp; Luau</li>
+          <li>Blender (scripted, headless)</li>
+          <li>Roblox Studio</li>
+          <li>Learning data analysis</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="work-title">Four projects, each small enough to read in an afternoon</h2>
+        <p class="section-intro">Each repository has instructions you can run, tests, and a note on what isn't verified yet. Commercial game code isn't published here.</p>
+
+        <ol class="projects">
+          <li class="project">
+            <span class="num">01</span>
+            <div>
+              <h3>python-automation-kit</h3>
+              <p>A standard-library Python toolkit for webhook and integration work. Retries back off with jitter, each event is processed once, failed items go to a dead-letter queue you can replay, signed webhooks are verified, and logs hide secrets and personal data. Adapters for common services come with local stand-ins, so the whole thing runs offline.</p>
+              <p class="role"><b>My part:</b> I defined the failure cases it had to survive, reviewed the design, and tested it against simulated outages. The code was largely written with Claude Code.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python 3.11+</li><li>stdlib only</li><li>unittest</li><li>SQLite</li></ul>
+              <div class="links"><a href="https://github.com/VividReality/python-automation-kit">Source</a></div>
+            </div>
+            <figure>
+              <img src="assets/projects/automation-kit.webp" width="1000" height="297" alt="Terminal output of the webhook demo: a request fails twice with HTTP 503, is retried with growing delays, and then succeeds. A duplicate delivery is skipped." loading="lazy">
+              <figcaption>Step 1 of the offline demo: two 503 errors are retried with backoff, then the order goes through. The email is redacted in the log.</figcaption>
+            </figure>
+          </li>
+
+          <li class="project">
+            <span class="num">02</span>
+            <div>
+              <h3>luau-feelkit</h3>
+              <p>Engine-independent Luau maths for game feel: a closed-form damped spring, easing, trauma-based screen shake, hit-stop and squash that keeps volume. It behaves the same at 30, 60 or 144 fps. Seeded property tests check the maths across thousands of random cases, and a mutation check confirms the tests catch planted bugs.</p>
+              <p class="role"><b>My part:</b> I chose what to test (frame-rate independence, stability, no NaN values), reviewed the suites and confirmed that broken code fails them. The code was written with AI agents.</p>
+              <ul class="tags" aria-label="Technologies"><li>Luau</li><li>Lune</li><li>property testing</li><li>mutation testing</li></ul>
+              <div class="links"><a href="https://github.com/VividReality/luau-feelkit">Source</a></div>
+            </div>
+            <figure>
+              <img src="assets/projects/feelkit.webp" width="700" height="682" alt="Plot of the spring released from 1 at four damping ratios. The lightly damped curve stepped at 30 fps lands on the same path as at 144 fps." loading="lazy">
+              <figcaption>Spring curves sampled from the real module. The dots are the same spring stepped at 30 fps.</figcaption>
+            </figure>
+          </li>
+
+          <li class="project">
+            <span class="num">03</span>
+            <div>
+              <h3>blender-procedural-props</h3>
+              <p>Python scripts for headless Blender that generate low-poly trees, pines and rocks from a seed. Each prop is one mesh with lighting baked into vertex colours, sized for Roblox, and exported as GLB, with contact sheets and triangle stats for review.</p>
+              <p class="role"><b>My part:</b> I set the art direction and the polygon budget, judged the renders and directed the revisions. The scripts were written with AI agents.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>Blender bpy</li><li>procedural modelling</li><li>GLB</li></ul>
+              <div class="links"><a href="https://github.com/VividReality/blender-procedural-props">Source</a></div>
+            </div>
+            <figure>
+              <img src="assets/projects/blender-props.webp" width="400" height="433" alt="Contact sheet of nine generated props: three broadleaf trees, three pines and three rock formations, each labelled with its palette and seed." loading="lazy">
+              <figcaption>Nine props from three generators, rendered headless.</figcaption>
+            </figure>
+          </li>
+
+          <li class="project">
+            <span class="num">04</span>
+            <div>
+              <h3>lune-roblox-testing</h3>
+              <p>A small harness that runs Roblox ModuleScript unit tests offline with Lune, without opening Studio. It also includes a worked example of crash-point property tests for save-data logic. The README lists exactly which Roblox features are emulated and which aren't.</p>
+              <p class="role"><b>My part:</b> I needed fast feedback while Studio was busy, so I specified the harness, insisted that it fail loudly instead of hanging, and checked that it catches planted bugs.</p>
+              <ul class="tags" aria-label="Technologies"><li>Luau</li><li>Lune</li><li>Rojo</li><li>testing</li></ul>
+              <div class="links"><a href="https://github.com/VividReality/lune-roblox-testing">Source</a></div>
+            </div>
+            <figure>
+              <img src="assets/projects/lune-testing.webp" width="1000" height="536" alt="Terminal output: after an off-by-one bug is planted in the wallet module, three specs fail and the harness exits with code 1." loading="lazy">
+              <figcaption>The suite catching a planted off-by-one bug: 8 passed, 3 failed, exit code 1.</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <p class="eyebrow">How I work</p>
+        <h2 id="process-title">Working with AI agents, and checking what they produce</h2>
+        <p class="section-intro">Most of my day-to-day development runs through coding agents such as Claude Code and Codex. The useful skill isn't the prompting. It's deciding what "correct" means and refusing output that doesn't meet it.</p>
+        <ol class="steps">
+          <li><h3>Specify</h3><p>Write down the behaviour, the limits and what's out of scope before any code exists.</p></li>
+          <li><h3>Review</h3><p>Read the output and look for invented APIs, silent failures, missing edge cases and claims that weren't tested.</p></li>
+          <li><h3>Verify</h3><p>Run the tests, break the code on purpose, and compare renders or captures against the reference.</p></li>
+          <li><h3>Record</h3><p>Note what's proven, what isn't, and what to try next, so the next session starts from facts.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <p class="eyebrow">Skills</p>
+        <h2 id="skills-title">What I use, and how well I know it</h2>
+        <p class="section-intro">Grouped by how confident I am, not by how impressive they sound.</p>
+        <div class="skills">
+          <div>
+            <h3>Use regularly</h3>
+            <ul>
+              <li>Claude Code &amp; Codex<small>directing, reviewing and testing agent output</small></li>
+              <li>Roblox Studio &amp; Luau<small>game systems, UI, offline tests</small></li>
+              <li>Git &amp; GitHub</li>
+              <li>Blender<small>scripted asset generation, headless renders</small></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Comfortable, still growing</h3>
+            <ul>
+              <li>Python<small>scripting, automation, unittest</small></li>
+              <li>HTML &amp; CSS</li>
+              <li>Automation platforms<small>webhooks, n8n and Zapier-style flows</small></li>
+              <li>Writing technical docs</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Learning now</h3>
+            <ul>
+              <li>JavaScript fundamentals</li>
+              <li>Data analysis<small>pandas, NumPy, plotting</small></li>
+              <li>SQL</li>
+              <li>Statistics for data science</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">A bit more context</h2>
+          <p>I got into programming by building things I wanted to exist: games, tools for those games, and scripts that save me from repeating myself. I develop Roblox games independently under the name Winter Studios. That game code stays private, but the tooling I built around it is what you see above.</p>
+          <p>Working with AI agents has taught me a lot about reading code critically, writing clear specifications and not trusting output just because it sounds confident. I'm now putting the same effort into writing more code myself, with a focus on Python, JavaScript and the maths behind data science.</p>
+          <p>I'm looking for remote work where careful evaluation matters, such as AI output evaluation, QA, or junior development and automation, and later internships in data science.</p>
+        </div>
+        <dl class="aside" aria-label="Summary">
+          <dt>Focus</dt><dd>Python, Luau, automation, data</dd>
+          <dt>Currently</dt><dd>Strengthening programming fundamentals; learning data analysis</dd>
+          <dt>Open to</dt><dd>Remote roles, AI evaluation, freelance automation, internships</dd>
+          <dt>Elsewhere</dt><dd><a href="https://github.com/VividReality">github.com/VividReality</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">The best way to reach me is through GitHub.</h2>
+        <p>Open an issue on any repository, or find me on my profile. I read everything.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://github.com/VividReality">github.com/VividReality <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Dayshaun</span>
+      <span>Static HTML and CSS. No trackers, no frameworks.</span>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
