@@ -35,8 +35,8 @@
     <section class="hero" id="top">
       <div class="wrap">
         <p class="eyebrow">Python · Luau · Automation</p>
-        <h1>I build small tools that come with their tests.</h1>
-        <p class="lede">I'm Dayshaun. I make developer utilities, procedural 3D assets and Roblox games, and I'm working toward data science. Most of my recent code was written with AI coding agents under my direction. I set the scope, write the specifications, review what comes back, and test it until I trust it. I'm also building my own programming fundamentals so I depend less on the agents.</p>
+        <h1>Small, tested tools. Built with AI agents, checked by me.</h1>
+        <p class="lede">I'm Dayshaun. I make developer utilities, procedural 3D assets and Roblox games, and I'm working toward data science. AI agents write most of my code; I decide what it must do and check that it does.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#work">See the work</a>
           <a class="btn" href="https://github.com/VividReality">GitHub profile <span aria-hidden="true">↗</span></a>
@@ -61,8 +61,8 @@
             <span class="num">01</span>
             <div>
               <h3>python-automation-kit</h3>
-              <p>A standard-library Python toolkit for webhook and integration work. Retries back off with jitter, each event is processed once, failed items go to a dead-letter queue you can replay, signed webhooks are verified, and logs hide secrets and personal data. Adapters for common services come with local stand-ins, so the whole thing runs offline.</p>
-              <p class="role"><b>My part:</b> I defined the failure cases it had to survive, reviewed the design, and tested it against simulated outages. The code was largely written with Claude Code.</p>
+              <p>A standard-library Python toolkit for webhook and integration work. Retries back off with jitter, each event is processed once, failed items go to a dead-letter queue you can replay, signed webhooks are verified, and logs hide secrets and personal data. It includes adapters for Slack, SMTP, Twilio, HubSpot and Google Sheets, tested against local fakes rather than the live services.</p>
+              <p class="role"><b>My part:</b> I listed the failure cases it had to handle (duplicate deliveries, 503 errors, bad signatures, personal data in logs) and checked them with the demo and the 36 tests. The code was largely written with Claude Code.</p>
               <ul class="tags" aria-label="Technologies"><li>Python 3.11+</li><li>stdlib only</li><li>unittest</li><li>SQLite</li></ul>
               <div class="links"><a href="https://github.com/VividReality/python-automation-kit">Source</a></div>
             </div>
@@ -76,7 +76,7 @@
             <span class="num">02</span>
             <div>
               <h3>luau-feelkit</h3>
-              <p>Engine-independent Luau maths for game feel: a closed-form damped spring, easing, trauma-based screen shake, hit-stop and squash that keeps volume. It behaves the same at 30, 60 or 144 fps. Seeded property tests check the maths across thousands of random cases, and a mutation check confirms the tests catch planted bugs.</p>
+              <p>Engine-independent Luau maths for game feel: a closed-form damped spring, easing, trauma-based screen shake, hit-stop and squash that keeps volume. It behaves the same at 30, 60 or 144 fps. Seeded property tests check the maths across thousands of random cases, and a mutation check confirms the tests catch planted bugs. Not yet run inside Roblox Studio.</p>
               <p class="role"><b>My part:</b> I chose what to test (frame-rate independence, stability, no NaN values), reviewed the suites and confirmed that broken code fails them. The code was written with AI agents.</p>
               <ul class="tags" aria-label="Technologies"><li>Luau</li><li>Lune</li><li>property testing</li><li>mutation testing</li></ul>
               <div class="links"><a href="https://github.com/VividReality/luau-feelkit">Source</a></div>
@@ -106,7 +106,7 @@
             <span class="num">04</span>
             <div>
               <h3>lune-roblox-testing</h3>
-              <p>A small harness that runs Roblox ModuleScript unit tests offline with Lune, without opening Studio. It also includes a worked example of crash-point property tests for save-data logic. The README lists exactly which Roblox features are emulated and which aren't.</p>
+              <p>A small harness that runs Roblox ModuleScript unit tests offline with Lune, without opening Studio. It also includes a worked example of crash-point property tests for save-data logic. The README lists exactly which Roblox features are emulated and which aren't. Not yet run inside Roblox Studio.</p>
               <p class="role"><b>My part:</b> I needed fast feedback while Studio was busy, so I specified the harness, insisted that it fail loudly instead of hanging, and checked that it catches planted bugs.</p>
               <ul class="tags" aria-label="Technologies"><li>Luau</li><li>Lune</li><li>Rojo</li><li>testing</li></ul>
               <div class="links"><a href="https://github.com/VividReality/lune-roblox-testing">Source</a></div>
@@ -124,12 +124,12 @@
       <div class="wrap">
         <p class="eyebrow">How I work</p>
         <h2 id="process-title">Working with AI agents, and checking what they produce</h2>
-        <p class="section-intro">Most of my day-to-day development runs through coding agents such as Claude Code and Codex. The useful skill isn't the prompting. It's deciding what "correct" means and refusing output that doesn't meet it.</p>
+        <p class="section-intro">Most of my development runs through coding agents such as Claude Code and Codex. I write down what correct means before any code exists, and I reject output that doesn't meet it.</p>
         <ol class="steps">
           <li><h3>Specify</h3><p>Write down the behaviour, the limits and what's out of scope before any code exists.</p></li>
           <li><h3>Review</h3><p>Read the output and look for invented APIs, silent failures, missing edge cases and claims that weren't tested.</p></li>
           <li><h3>Verify</h3><p>Run the tests, break the code on purpose, and compare renders or captures against the reference.</p></li>
-          <li><h3>Record</h3><p>Note what's proven, what isn't, and what to try next, so the next session starts from facts.</p></li>
+          <li><h3>Record</h3><p>Note what has been proven, what hasn't, and what to try next.</p></li>
         </ol>
       </div>
     </section>
@@ -138,24 +138,22 @@
       <div class="wrap">
         <p class="eyebrow">Skills</p>
         <h2 id="skills-title">What I use, and how well I know it</h2>
-        <p class="section-intro">Grouped by how confident I am, not by how impressive they sound.</p>
         <div class="skills">
           <div>
             <h3>Use regularly</h3>
             <ul>
               <li>Claude Code &amp; Codex<small>directing, reviewing and testing agent output</small></li>
-              <li>Roblox Studio &amp; Luau<small>game systems, UI, offline tests</small></li>
+              <li>Roblox Studio &amp; Luau<small>game systems and UI (private code), offline tests</small></li>
               <li>Git &amp; GitHub</li>
               <li>Blender<small>scripted asset generation, headless renders</small></li>
             </ul>
           </div>
           <div>
-            <h3>Comfortable, still growing</h3>
+            <h3>Read and review well, still learning to write</h3>
             <ul>
-              <li>Python<small>scripting, automation, unittest</small></li>
+              <li>Python<small>reading, reviewing and testing; writing it on my own is my current focus</small></li>
               <li>HTML &amp; CSS</li>
-              <li>Automation platforms<small>webhooks, n8n and Zapier-style flows</small></li>
-              <li>Writing technical docs</li>
+              <li>Webhooks &amp; automation platforms</li>
             </ul>
           </div>
           <div>
@@ -178,7 +176,7 @@
           <h2 id="about-title">A bit more context</h2>
           <p>I got into programming by building things I wanted to exist: games, tools for those games, and scripts that save me from repeating myself. I develop Roblox games independently under the name Winter Studios. That game code stays private, but the tooling I built around it is what you see above.</p>
           <p>Working with AI agents has taught me a lot about reading code critically, writing clear specifications and not trusting output just because it sounds confident. I'm now putting the same effort into writing more code myself, with a focus on Python, JavaScript and the maths behind data science.</p>
-          <p>I'm looking for remote work where careful evaluation matters, such as AI output evaluation, QA, or junior development and automation, and later internships in data science.</p>
+          <p>I'm looking for remote work where careful evaluation matters, such as AI output evaluation, QA, or junior development and automation, and later internships in data science. For freelance work, I can set up webhook receivers and integrations like the one in the automation kit demo, with retries, deduplication and replay.</p>
         </div>
         <dl class="aside" aria-label="Summary">
           <dt>Focus</dt><dd>Python, Luau, automation, data</dd>
@@ -193,7 +191,7 @@
       <div class="wrap">
         <p class="eyebrow">Contact</p>
         <h2 id="contact-title">The best way to reach me is through GitHub.</h2>
-        <p>Open an issue on any repository, or find me on my profile. I read everything.</p>
+        <p>Open an issue on any of my repositories, or find me through my profile.</p>
         <div class="hero-actions">
           <a class="btn primary" href="https://github.com/VividReality">github.com/VividReality <span aria-hidden="true">↗</span></a>
         </div>
@@ -204,7 +202,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 Dayshaun</span>
-      <span>Static HTML and CSS. No trackers, no frameworks.</span>
+      <span>Static HTML and CSS, one small script. No trackers.</span>
     </div>
   </footer>
 
